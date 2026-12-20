@@ -1,4 +1,5 @@
 """Matched exploratory adaptive intervals with fitting-fold residual scales."""
+import os
 from pathlib import Path
 from types import SimpleNamespace
 import numpy as np
@@ -10,7 +11,7 @@ sys.path.insert(0,str(WORK/'bspc-revision'))
 from compare_grouped_gp import gp_fit_predict, select_gp, cluster_comparisons
 from nlstt_population_residual_pipeline import (BASE_FEATURES, load_frame, make_outer_folds_from_groups,
     tune_candidate_and_lambda, fit_predict_candidate, conformal_quantile, interval_score)
-REPO=Path('/Users/zhiqiangkong/Documents/New project/bayesian-pinn-lung-tumor-growth')
+REPO=Path(os.environ.get('BSPC_REPO', Path(__file__).resolve().parents[2]))
 frame=load_frame(REPO/'outputs_nlstt_validation/holdout_results_all_patients.csv',
     REPO/'data/nlstt_processed/nlstt_three_scan_volume_long_with_metadata.csv',
     WORK/'bspc-multichain-main/revised_gompertz.csv')

@@ -8,7 +8,7 @@ import pandas as pd
 
 TASK = Path(__file__).resolve().parents[2]
 WORK = TASK/'work'
-SHARED = Path('/Users/zhiqiangkong/Documents/New project')
+SHARED = Path(os.environ.get('BSPC_SHARED', Path(__file__).resolve().parents[3]))
 REPO = SHARED/'bayesian-pinn-lung-tumor-growth'
 POOL = REPO/'data/nlstt_processed/nlstt_three_scan_all_eligible_summary.csv'
 MAIN = REPO/'outputs_nlstt_validation/holdout_results_all_patients.csv'

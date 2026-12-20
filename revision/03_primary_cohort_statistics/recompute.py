@@ -1,4 +1,5 @@
 """Audit the NLSTt evaluation and update all back-transformed metrics."""
+import os
 from pathlib import Path
 import json
 import sys
@@ -13,7 +14,7 @@ ROOT=Path(__file__).parent
 WORK=ROOT.parent
 STATS=ROOT/'stats'
 OUT=WORK/'overleaf-prediction-unified'
-REPO=Path('/Users/zhiqiangkong/Documents/New project/bayesian-pinn-lung-tumor-growth')
+REPO=Path(os.environ.get('BSPC_REPO', Path(__file__).resolve().parents[2]))
 sys.path.insert(0,str(WORK/'bspc-revision'))
 from compare_grouped_gp import cluster_comparisons, evaluate
 from nlstt_population_residual_pipeline import BASE_FEATURES, load_frame, make_outer_folds_from_groups

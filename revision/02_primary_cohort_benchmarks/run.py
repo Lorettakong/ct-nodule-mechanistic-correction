@@ -1,4 +1,5 @@
 """Matched NLSTt-300 baselines and signed conformal sensitivity."""
+import os
 from functools import lru_cache
 from pathlib import Path
 import sys
@@ -14,7 +15,7 @@ from nlstt_population_residual_pipeline import (BASE_FEATURES, load_frame, make_
     tune_candidate_and_lambda, fit_predict_candidate, conformal_quantile, interval_score)
 from compare_grouped_gp import select_gp, gp_fit_predict, cluster_comparisons
 from compare_direct_and_residual import fit_direct
-REPO=Path('/Users/zhiqiangkong/Documents/New project/bayesian-pinn-lung-tumor-growth')
+REPO=Path(os.environ.get('BSPC_REPO', Path(__file__).resolve().parents[2]))
 SIGMA=.2
 INITIAL=np.log([.2,.05])
 PRIOR_SD=.5

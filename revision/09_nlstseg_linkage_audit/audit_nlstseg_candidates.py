@@ -1,4 +1,5 @@
 """Screen NLSTt trajectories against public IDC lesion masks; report aggregate evidence."""
+import os
 
 from concurrent.futures import ThreadPoolExecutor
 from email import policy
@@ -11,7 +12,7 @@ import pandas as pd
 import pydicom
 import requests
 
-ROOT = Path("/Users/zhiqiangkong/Documents/New project")
+ROOT = Path(os.environ.get('BSPC_SHARED', Path(__file__).resolve().parents[3]))
 IDC = ("https://proxy.imaging.datacommons.cancer.gov/current/"
        "viewer-only-no-downloads-see-tinyurl-dot-com-slash-3j3d9jyp/dicomWeb")
 META = ("https://raw.githubusercontent.com/ImagingDataCommons/idc-nlst-plus/main/TechnicalValidation/"

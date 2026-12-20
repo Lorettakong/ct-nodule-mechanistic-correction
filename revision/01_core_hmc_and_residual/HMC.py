@@ -23,7 +23,7 @@ ANNOTATION_SIZE = 8
 
 @dataclass
 class HMCConfig:
-    csv_path: str = '/Users/zhiqiangkong/Desktop/DATA/tumor_volumes.csv'
+    csv_path: str = os.environ.get('BSPC_TUMOR_CSV', 'data/tumor_volumes.csv')
     patient_id: str | None = None
     run_all_patients: bool = True
     map_dir: str = 'outputs'
@@ -637,5 +637,5 @@ def run_hmc(cfg: HMCConfig):
     print(f'Successful patients: {len(results)}')
     print(f'Failed patients    : {len(failed)}')
 if __name__ == '__main__':
-    config = HMCConfig(csv_path='/Users/zhiqiangkong/Desktop/DATA/tumor_volumes.csv', patient_id=None, run_all_patients=True, map_dir='outputs', out_dir='outputs_hmc')
+    config = HMCConfig(csv_path=os.environ.get('BSPC_TUMOR_CSV', 'data/tumor_volumes.csv'), patient_id=None, run_all_patients=True, map_dir='outputs', out_dir='outputs_hmc')
     run_hmc(config)

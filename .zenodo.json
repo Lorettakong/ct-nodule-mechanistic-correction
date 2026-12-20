@@ -1,0 +1,10 @@
+{
+  "title": "Code for: Gompertz-Based Residual Correction and Uncertainty Calibration for Sparse Longitudinal CT-Derived Lung Nodule Volume Forecasting",
+  "upload_type": "software",
+  "description": "Analysis code and aggregate outputs for the manuscript submitted to Biomedical Signal Processing and Control (BSPC-D-26-11232). The revision/ folder contains the scripts for the revised analyses; revision/README.md maps each manuscript table and section to the script that produced it. Patient-level data are not included.",
+  "creators": [
+    {"name": "Kong, Lingfei", "affiliation": "Vanderbilt University"},
+    {"name": "Ma, Haoran", "affiliation": "Harvard University"}
+  ],
+  "keywords": ["lung nodule", "Gompertz growth", "residual correction", "conformal prediction", "uncertainty quantification", "NLST"]
+}

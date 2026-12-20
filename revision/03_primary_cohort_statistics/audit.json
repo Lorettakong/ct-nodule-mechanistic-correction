@@ -1,0 +1,79 @@
+{
+  "time_values": [
+    0,
+    1,
+    2
+  ],
+  "trajectories": 300,
+  "subjects": 263,
+  "distinct_primary_models_in_fair_scale_check": 7,
+  "n_hard_before": 126,
+  "n_hard": 126,
+  "n_remaining": 174,
+  "n_hard_membership_changed": 0,
+  "n_both_top100": 74,
+  "growth_cut": 0.4371352681225593,
+  "width_cut": 1.2252570636333224,
+  "growth_boundary_count": 1,
+  "width_boundary_count": 1,
+  "pearson_rel_width": 0.11772339013951091,
+  "spearman_rel_width": 0.31209057878420865,
+  "folds": [
+    {
+      "fold": 0,
+      "fit": 186,
+      "cal": 58,
+      "test": 56,
+      "cal_order": 57
+    },
+    {
+      "fold": 1,
+      "fit": 181,
+      "cal": 61,
+      "test": 58,
+      "cal_order": 59
+    },
+    {
+      "fold": 2,
+      "fit": 176,
+      "cal": 63,
+      "test": 61,
+      "cal_order": 61
+    },
+    {
+      "fold": 3,
+      "fit": 175,
+      "cal": 62,
+      "test": 63,
+      "cal_order": 60
+    },
+    {
+      "fold": 4,
+      "fit": 182,
+      "cal": 56,
+      "test": 62,
+      "cal_order": 55
+    }
+  ],
+  "growth_boundary_rule": "descending magnitude, ties resolved by trajectory ID; median ties in upper group",
+  "illustrative_signed_log_residuals": [
+    [
+      -1.3429841816599017,
+      -0.29614261867922664
+    ],
+    [
+      -0.8945947833836454,
+      -0.6449468638123916
+    ],
+    [
+      -0.09135134991997973,
+      0.03867431158258594
+    ],
+    [
+      -0.11074883704104632,
+      -0.7423615515781838
+    ]
+  ],
+  "legacy_nls_max_vol_difference": 7.105427357601002e-15,
+  "legacy_residual_map_max_vol_difference": 3.1224069481083916e-06
+}

@@ -1,0 +1,6 @@
+seed,residual_model,lambda,cal_trajectories,cal_patients,fit_trajectories,fit_patients,test_trajectories,test_patients
+20261219,ridge_a0.1,1.0,178,107,300,174,500,312
+20261220,ridge_a0.1,1.0,175,108,303,180,500,281
+20261221,ridge_a1.0,1.0,175,106,300,175,500,280
+20261222,ridge_a100.0,1.0,176,95,301,171,500,309
+20261223,ridge_a1.0,1.0,176,103,300,173,500,288

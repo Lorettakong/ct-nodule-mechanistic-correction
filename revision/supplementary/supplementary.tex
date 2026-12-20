@@ -1,0 +1,145 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{times}
+\usepackage[hidelinks]{hyperref}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\captionsetup{font=small,labelfont=bf}
+
+\title{Supplementary Material\\[4pt]
+\large Gompertz-Based Residual Correction and Uncertainty Calibration for Sparse Longitudinal CT-Derived Lung Nodule Volume Forecasting}
+\author{Lingfei Kong and Haoran Ma}
+\date{}
+
+\begin{document}
+\maketitle
+
+\noindent This document provides supplementary tables and a figure referenced in the main manuscript. Section, table and appendix references prefixed without ``S'' refer to the main manuscript. Analysis code, aggregate results and per-trajectory HMC diagnostics (\texttt{supplement\_hmc\_per\_trajectory\_ess.csv}) are available in the accompanying code archive.
+
+\section*{S1. Additional point-prediction baselines from the original submission}
+
+Four point-prediction baselines from the original submission were evaluated using stored per-trajectory forecasts and the same 300 held-out observations of the primary NLSTt cohort. They were not rerun under the matched interval-calibration protocol and are reported for point prediction only.
+
+\begin{table}[H]
+\centering
+\caption{Additional point-prediction baselines on the primary NLSTt cohort (300 trajectories).}
+\label{tab:s-legacy}
+\begin{tabular}{lrr}
+\toprule
+Method & Log RMSE & MAE (cm$^3$) \\
+\midrule
+Linear volume extrapolation & 3.928 & 1.056 \\
+Log-linear / VDT extrapolation & 0.740 & 1.451 \\
+Residual PINN MAP only & 0.597 & 1.032 \\
+Nonlinear least-squares Gompertz & 0.605 & 1.228 \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\parbox{0.8\linewidth}{\footnotesize
+Stored forecasts were evaluated on common logarithmic and volume scales. For linear volume extrapolation, a volume floor of $10^{-12}$ cm$^3$ was applied before logarithmic transformation. For comparison, Gompertz-based residual correction achieved a log RMSE of 0.522 and a volume MAE of 0.797 cm$^3$ on the same trajectories (main Table~2).}
+\end{table}
+
+\section*{S2. Growth-stratum diagnostics}
+
+Improvement denotes the proportion of trajectories with strictly smaller absolute log prediction error after residual correction than under the corresponding uncorrected Gompertz reference, using a numerical tolerance of $10^{-12}$. Bias is predicted minus observed log-volume. Nominal 95\% percentile confidence intervals were estimated from 5,000 patient-cluster bootstrap resamples within each stratum, conditional on fixed predictions and prediction intervals. Growth strata are retrospective and were not used as model inputs. The MAP analysis evaluates point predictions only.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Point-prediction diagnostics for Gompertz-based residual correction by retrospective growth stratum. Brackets indicate nominal 95\% patient-cluster bootstrap confidence intervals.}
+\label{tab:s-point-strata}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Stratum & $n$ & Patients & Improved & Bias \\
+\midrule
+HMC decreasing & 75 & 71 & 0.88 [0.80, 0.95] & 0.49 [0.38, 0.60] \\
+HMC rapid & 75 & 66 & 0.55 [0.44, 0.65] & $-$0.38 [$-$0.51, $-$0.25] \\
+HMC slow & 75 & 73 & 0.25 [0.16, 0.36] & $-$0.04 [$-$0.10, 0.03] \\
+HMC stable & 75 & 73 & 0.77 [0.68, 0.86] & 0.11 [0.05, 0.17] \\
+\midrule
+MAP decreasing & 1066 & 892 & 0.99 [0.98, 1.00] & 0.28 [0.26, 0.29] \\
+MAP rapid & 262 & 235 & 0.14 [0.10, 0.19] & $-$0.65 [$-$0.72, $-$0.58] \\
+MAP slow & 1387 & 1159 & 0.45 [0.42, 0.47] & $-$0.19 [$-$0.21, $-$0.18] \\
+MAP stable & 5888 & 3325 & 0.94 [0.93, 0.95] & 0.02 [0.02, 0.03] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Calibrated observation-interval performance of Gompertz-based residual correction by retrospective growth stratum in the primary cohort. Width and interval score are in cm$^3$. Brackets indicate nominal 95\% patient-cluster bootstrap confidence intervals.}
+\label{tab:s-interval-strata}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Stratum & $n$ & Patients & Coverage & Width & Score \\
+\midrule
+HMC decreasing & 75 & 71 & 0.93 [0.87, 0.99] & 5.03 [3.39, 7.21] & 5.59 [3.87, 7.93] \\
+HMC rapid & 75 & 66 & 0.92 [0.85, 0.97] & 6.74 [5.18, 8.41] & 13.05 [7.39, 21.16] \\
+HMC slow & 75 & 73 & 0.99 [0.96, 1.00] & 8.46 [5.86, 11.57] & 8.49 [5.89, 11.61] \\
+HMC stable & 75 & 73 & 0.99 [0.96, 1.00] & 11.77 [9.17, 14.71] & 11.89 [9.27, 14.84] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{S3. Fold-level calibration}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Fold-level calibration performance of the eight-predictor Gompertz residual correction in the primary NLSTt cohort.}
+\label{tab:s-fold}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Fold & Fit & Cal. & Test & $q$ & Cov. & Width & Rel. width & Log width \\
+\midrule
+1 & 157 & 53 & 53 & 1.021 & 1.000 & 14.992 & 4.751 & 3.158 \\
+2 & 157 & 53 & 53 & 0.949 & 0.966 & 8.622 & 4.437 & 3.023 \\
+3 & 158 & 52 & 53 & 0.487 & 0.918 & 5.716 & 2.698 & 2.158 \\
+4 & 159 & 52 & 52 & 0.304 & 0.937 & 5.144 & 2.073 & 1.769 \\
+5 & 158 & 53 & 52 & 0.402 & 0.968 & 6.259 & 2.330 & 1.946 \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\parbox{0.92\linewidth}{\footnotesize
+Fit, Cal., and Test denote the numbers of patients in the fitting, calibration, and testing partitions. The conformal expansion $q$ is applied on the log-volume scale at nominal 95\% coverage. Cov.\ denotes empirical coverage. Absolute interval width is in cm$^3$. Relative width, $(U-L)/\widehat{V}$, and log width, $\log(U/L)$, are dimensionless, where $L$ and $U$ are the calibrated volume-space interval endpoints and $\widehat{V}$ is the predicted volume. Coverage and width metrics are trajectory-level means within each test fold.}
+\end{table}
+
+\section*{S4. Feature ablation before and after calibration}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Feature ablations before and after expansion-only calibration. Inputs are the eight early CT features (8), those plus two Gompertz point forecasts (10), and those plus two width features (12). MAE, width and interval score are in cm$^3$.}
+\label{tab:s-ablation}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Inputs & Interval & Log RMSE & MAE & Coverage & Width & Score \\
+\midrule
+8 & calibrated & 0.522 & 0.797 & 0.957 & 8.001 & 9.756 \\
+8 & raw & 0.522 & 0.797 & 0.810 & 3.127 & 9.183 \\
+10 & calibrated & 0.529 & 0.789 & 0.957 & 8.612 & 9.811 \\
+10 & raw & 0.529 & 0.789 & 0.810 & 3.131 & 9.127 \\
+12 & calibrated & 0.540 & 0.793 & 0.950 & 8.749 & 9.798 \\
+12 & raw & 0.540 & 0.793 & 0.803 & 3.196 & 9.373 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{S5. Randomly sampled test trajectories}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\linewidth]{bspc_revision_case_examples.png}
+\caption{Twelve held-out trajectories selected without regard to prediction error (seed 20261215). Colored lines and dots indicate calibrated observation intervals and volume point predictions for the third scan. The measured third-scan volume is marked by a cross at study year 2.}
+\label{fig:s-cases}
+\end{figure}
+
+\end{document}

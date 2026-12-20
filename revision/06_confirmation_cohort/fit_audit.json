@@ -1,0 +1,11 @@
+{
+  "gp_length": 5,
+  "gp_noise": 0.5,
+  "residual_model": "poly_ridge_a100.0",
+  "residual_lambda": 1.0,
+  "expansions": {
+    "GP": 0.0,
+    "Gompertz": 0.1524451123704318,
+    "Gompertz + residual": 0.0
+  }
+}

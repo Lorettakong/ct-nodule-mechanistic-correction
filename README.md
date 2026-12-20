@@ -1,5 +1,12 @@
 # Uncertainty-Aware Mechanistic Misspecification Correction for Sparse Longitudinal CT-Derived Lung Nodule Trajectory Prediction
 
+> **Revision (2026).** Code and aggregate results for the revised manuscript,
+> *Gompertz-Based Residual Correction and Uncertainty Calibration for Sparse
+> Longitudinal CT-Derived Lung Nodule Volume Forecasting*, are in
+> [`revision/`](revision/README.md), together with the Supplementary Material.
+> The files below correspond to the original submission.
+
+
 This repository contains the code, processed tables, and manuscript-facing
 outputs for the study.
 

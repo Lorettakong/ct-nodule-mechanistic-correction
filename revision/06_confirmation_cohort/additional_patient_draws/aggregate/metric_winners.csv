@@ -1,0 +1,6 @@
+seed,best_log_rmse,best_abs_vol,best_coverage_gap,best_score,best_width
+20261219,Direct CT regression,Direct CT regression,Gompertz,GP,Direct CT regression
+20261220,Population-prior Gompertz,Gompertz + residual,Gompertz,Population-prior Gompertz,Direct CT regression
+20261221,GP,GP,Direct CT regression,Direct CT regression,Direct CT regression
+20261222,Gompertz + residual,Gompertz + residual,Gompertz,Direct CT regression,Direct CT regression
+20261223,Population-prior Gompertz,GP,Gompertz,Population-prior Gompertz,Direct CT regression

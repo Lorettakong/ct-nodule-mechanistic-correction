@@ -1,0 +1,26 @@
+fold,method,log_quantile,gompertz_resid,persistence_resid
+0,Persistence,1.9227319886686407,,
+0,Persistence + residual,1.829001022197165,,
+0,Gompertz,1.0479512046820325,,
+0,Gompertz + residual,1.021233461635785,,
+0,selection,,ridge_a0.01 lam=0.65,knn_k40 lam=0.60
+1,Persistence,1.487321487423244,,
+1,Persistence + residual,1.5087389739475092,,
+1,Gompertz,0.7311982334234006,,
+1,Gompertz + residual,0.9486186638972858,,
+1,selection,,ridge_a0.1 lam=0.85,ridge_a0.01 lam=0.55
+2,Persistence,0.9922837883224136,,
+2,Persistence + residual,1.0191533784955584,,
+2,Gompertz,0.3908439869403373,,
+2,Gompertz + residual,0.48670027762944335,,
+2,selection,,krr_a0.1_g0.01 lam=0.90,krr_a1.0_g0.01 lam=0.90
+3,Persistence,0.9055226591920367,,
+3,Persistence + residual,0.7852648747722739,,
+3,Gompertz,0.5489164553241244,,
+3,Gompertz + residual,0.3040919107212531,,
+3,selection,,ridge_a0.01 lam=0.70,ridge_a10.0 lam=0.60
+4,Persistence,1.0779792836445483,,
+4,Persistence + residual,1.1321873852035935,,
+4,Gompertz,0.4822410242714363,,
+4,Gompertz + residual,0.4019541708563157,,
+4,selection,,ridge_a0.01 lam=0.70,ridge_a0.1 lam=0.45

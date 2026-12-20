@@ -1,0 +1,31 @@
+{
+  "eligible_pool_patients": 4228,
+  "eligible_pool_trajectories": 8603,
+  "excluded_patients_union": 1587,
+  "remaining_patients": 2641,
+  "remaining_trajectories": 4533,
+  "prior_MAP_overlap_test_trajectories": 501,
+  "exclusions_by_source": {
+    "Main 300": 263,
+    "BSPC source 800": 692,
+    "Prior BSPC and pilot predictions": 263,
+    "Other NLSTt model development": 1264,
+    "Earlier individual modeling runs": 263
+  },
+  "partitions": {
+    "cal": {
+      "trajectories": 177,
+      "patients": 96
+    },
+    "fit": {
+      "trajectories": 303,
+      "patients": 176
+    },
+    "test": {
+      "trajectories": 501,
+      "patients": 305
+    }
+  },
+  "overlaps_between_partitions": 0,
+  "overlap_with_audited_development": 0
+}

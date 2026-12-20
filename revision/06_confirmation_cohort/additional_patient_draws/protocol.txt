@@ -1,0 +1,11 @@
+Fixed seeds before scoring: 20261219, 20261220, 20261221, 20261222, 20261223.
+Previous development-patient exclusions, whole-patient permutation and
+300/175/500 fitting/calibration/testing trajectory targets. Keep boundary
+patients intact. Report all five draws; test outcomes do not enter fitting,
+calibration or allocation. Use the seven methods from the fair-baseline
+study; retain original features, fitting and calibration procedures.
+Use volume point forecast exp(log forecast). Evaluate the original
+expansion-only nominal 95% intervals. Coverage accuracy is described by
+absolute difference from 95% in addition to observed coverage and width.
+The draws share a source previously evaluated by MAP and can reuse patients
+across runs. They cannot be treated as independent external validations.

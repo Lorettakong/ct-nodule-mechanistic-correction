@@ -17,9 +17,11 @@ below, subject to the corresponding data-use terms. Exceptions are the HMC
 convergence diagnostics in `01_core_hmc_and_residual/`, which are keyed by public
 NLSTt trajectory identifiers and are referenced in the manuscript.
 
-Several scripts were written against absolute local paths (for example
-`/Users/.../bayesian-pinn-lung-tumor-growth`). Edit the path constants at the top
-of each script to point at your copy of this repository and the public data.
+Scripts locate the repository root relative to their own location. Set
+`BSPC_REPO` (repository root), `BSPC_SHARED` (folder containing the repository
+and public NLSTx/NLSTSeg downloads) or `BSPC_TUMOR_CSV` to override the defaults.
+Some scripts also expect intermediate outputs (for example the multichain HMC
+forecasts) produced by earlier steps; run the folders in numerical order.
 
 ## Map from manuscript items to folders
 

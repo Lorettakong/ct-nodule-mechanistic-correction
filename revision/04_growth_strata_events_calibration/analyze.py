@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 import numpy as np,pandas as pd,sys
 from scipy.stats import spearmanr
@@ -6,7 +7,7 @@ w=here.parent
 sys.path.insert(0,str(w/'bspc-revision'))
 from compare_grouped_gp import evaluate
 from nlstt_population_residual_pipeline import BASE_FEATURES,load_frame
-repo=Path('.')
+repo=Path(os.environ.get('BSPC_REPO', Path(__file__).resolve().parents[2]))
 rng=np.random.default_rng(20261217)
 def read(f):return pd.read_csv(w/f)
 mapdf=read('bspc-map-revised/nlstt_8603_map_patient_level.csv')

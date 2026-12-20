@@ -176,7 +176,7 @@ def load_all_patient_timeseries(csv_path: str, keep_only_ok: bool=True, min_scan
             skipped.append((pid, str(e)))
     return (cohort_dict, skipped)
 if __name__ == '__main__':
-    csv_path = 'data/tumor_volumes.csv'
+    csv_path = os.environ.get('BSPC_TUMOR_CSV', 'data/tumor_volumes.csv')
     patient_ids = get_available_patient_ids(csv_path)
     print('Available patient IDs:', patient_ids)
     print('Number of patients:', len(patient_ids))

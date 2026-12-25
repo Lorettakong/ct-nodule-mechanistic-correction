@@ -27,7 +27,7 @@ forecasts) produced by earlier steps; run the folders in numerical order.
 
 | Manuscript item | Folder | Main outputs |
 |---|---|---|
-| Bayesian Gompertz reference: four-chain HMC, diagnostics (Section 5.6), quadrature cross-check | `01_core_hmc_and_residual/` | `run_multichain_gompertz.py`, `summarize_chain_ess.py`, `check_gompertz_quadrature.py`, `supplement_hmc_per_trajectory_ess.csv` |
+| Bayesian Gompertz reference: four-chain HMC, diagnostics (Section 5.6, Supplementary Section S12 and Table S14), quadrature cross-check | `01_core_hmc_and_residual/` | `run_multichain_gompertz.py`, `summarize_chain_ess.py`, `check_gompertz_quadrature.py`, `supplement_hmc_per_trajectory_ess.csv` |
 | Residual regressor, GP comparator and direct CT regression (Section 4.2); model-family selection (Supplementary Table S1) | `01_core_hmc_and_residual/` | `nlstt_population_residual_pipeline.py`, `compare_grouped_gp.py`, `compare_direct_and_residual.py` |
 | Matched primary-cohort benchmark, Table 2 (persistence, damped log-linear, population-informed Gompertz, direct CT regression, GP, Gompertz + residual) | `02_primary_cohort_benchmarks/` | `run.py`, `metrics.csv`, `paired_patient_bootstrap.csv` |
 | Paired differences, challenging cases (Table 5), growth-stratum differences (Table 4), feature ablation (Table 3), noise and prior sensitivity (Supplementary Table S5), normalized interval widths | `03_primary_cohort_statistics/` | `recompute.py`, `paired_*.csv`, `challenge.csv`, `remaining.csv`, `noise_prior_sensitivity/`, `normalized_interval_widths.csv` |
@@ -40,7 +40,8 @@ forecasts) produced by earlier steps; run the folders in numerical order.
 | 8,603-trajectory MAP robustness analysis (Supplementary Table S9) | `07_map_8603_robustness/` | `run_nlstt_8603_map_robustness.py`, summary CSVs |
 | NLSTx diameter analysis by malignancy status (Section 6.8, Supplementary Table S13), paired bootstrap, directional errors | `08_nlstx_malignancy/` | `compare.py`, `subgroups.py`, `revise.py`, `metrics.csv`, `subgroup_metrics.csv`, `directional_errors.csv` |
 | NLSTSeg lesion-linkage feasibility audit | `09_nlstseg_linkage_audit/` | `audit_nlstseg_candidates.py` (code only) |
-| Supplementary Material (Supplementary Sections S1–S11, Tables S1–S13, Fig. S1) | `supplementary/` | `supplementary.pdf`, `supplementary.tex` |
+| Retrospective nested feature-set selection sensitivity (Section 6.3, Supplementary Section S13 and Table S15) | `11_nested_feature_selection/` | `run_nested_feature_selection.py`, `reproduce_hmc.py`, `README_nested.txt`, `results/summary.csv`, `results/nested_folds.csv` |
+| Supplementary Material (Supplementary Sections S1–S13, Tables S1–S15, Fig. S1) | `supplementary/` | `supplementary.pdf`, `bspc_revision_case_examples.png` |
 
 ## Exploratory analyses not reported in the manuscript
 

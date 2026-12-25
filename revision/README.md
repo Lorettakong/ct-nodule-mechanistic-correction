@@ -41,6 +41,8 @@ forecasts) produced by earlier steps; run the folders in numerical order.
 | NLSTx diameter analysis by malignancy status (Section 6.8, Supplementary Table S13), paired bootstrap, directional errors | `08_nlstx_malignancy/` | `compare.py`, `subgroups.py`, `revise.py`, `metrics.csv`, `subgroup_metrics.csv`, `directional_errors.csv` |
 | NLSTSeg lesion-linkage feasibility audit | `09_nlstseg_linkage_audit/` | `audit_nlstseg_candidates.py` (code only) |
 | Retrospective nested feature-set selection sensitivity (Section 6.3, Supplementary Section S13 and Table S15) | `11_nested_feature_selection/` | `run_nested_feature_selection.py`, `reproduce_hmc.py`, `README_nested.txt`, `results/summary.csv`, `results/nested_folds.csv` |
+| Volume point forecast sensitivity (Supplementary Section S5) | `12_point_forecast_sensitivity/` | `volume_check.py`, `volume_choice.csv` |
+| Figures 4–8 and Supplementary Fig. S1 | `13_figures/` | `make_figures.py` |
 | Supplementary Material (Supplementary Sections S1–S13, Tables S1–S15, Fig. S1) | `supplementary/` | `supplementary.pdf`, `bspc_revision_case_examples.png` |
 
 ## Exploratory analyses not reported in the manuscript

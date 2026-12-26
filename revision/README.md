@@ -17,11 +17,47 @@ below, subject to the corresponding data-use terms. Exceptions are the HMC
 convergence diagnostics in `01_core_hmc_and_residual/`, which are keyed by public
 NLSTt trajectory identifiers and are referenced in the manuscript.
 
-Scripts locate the repository root relative to their own location. Set
-`BSPC_REPO` (repository root), `BSPC_SHARED` (folder containing the repository
-and public NLSTx/NLSTSeg downloads) or `BSPC_TUMOR_CSV` to override the defaults.
-Some scripts also expect intermediate outputs (for example the multichain HMC
-forecasts) produced by earlier steps; run the folders in numerical order.
+## Reproducing the main results
+
+All scripts read their inputs from this repository and write regenerated
+per-trajectory files to `revision/outputs/`, which is not tracked by git.
+`revision/paths.py` holds every location; set `BSPC_REPO` or `BSPC_OUTPUTS` to
+use other folders. A script whose input is missing stops and names the step
+that creates it.
+
+Requirements: Python 3 with NumPy, SciPy, pandas and Matplotlib. Step 6 also
+needs PyTorch, because `06_confirmation_cohort/predict.py` imports the HMC helpers
+in `01_core_hmc_and_residual/`, which load `Datasets.py`. Run the commands from
+the `revision/` folder, in this order. The full sequence was rerun from an empty
+`outputs/` folder with NumPy 2.5, SciPy 1.18, pandas 3.0 and PyTorch 2.16; every
+table matched the archived values to within 4 × 10⁻⁷.
+
+| Step | Command | Reproduces |
+| --- | --- | --- |
+| 1 | `python 11_nested_feature_selection/reproduce_hmc.py` | Four-chain HMC forecasts, chains and diagnostics (Section 5.6, Table S14) |
+| 2 | `python 01_core_hmc_and_residual/compare_direct_and_residual.py --holdout ../outputs_nlstt_validation/holdout_results_all_patients.csv --metadata ../data/nlstt_processed/nlstt_three_scan_volume_long_with_metadata.csv --revised-hmc outputs/hmc/revised_gompertz.csv --output outputs/matched` | Matched out-of-fold predictions |
+| 3 | `python 02_primary_cohort_benchmarks/run.py` | Table 2 (Gompertz + residual: log RMSE 0.522, MAE 0.797 cm³, coverage 95.7%) |
+| 4 | `python 07_map_8603_robustness/run_nlstt_8603_map_robustness.py --output outputs/map` | 8,603-trajectory MAP analysis (Table S9) |
+| 5 | `python 03_primary_cohort_statistics/recompute.py` | Paired differences, Table 3 ablation, Table 5 |
+| 6 | `cd 06_confirmation_cohort`, then `python prepare.py --membership MEMBERSHIP_CSV`, `python predict.py` and `python score.py` | Table 6 |
+| 7 | `python 04_growth_strata_events_calibration/analyze.py` | Table 4, Tables S4, S7, S8 and S10, patient-level calibration |
+| 8 | `python 11_nested_feature_selection/run_nested_feature_selection.py` | Table S15 (log RMSE 0.531, MAE 0.807 cm³, coverage 95.7%; 8, 10 and 12 predictors selected in 2, 2 and 1 folds) |
+| 9 | `python 12_point_forecast_sensitivity/volume_check.py` | Supplementary Section S5 |
+| 10 | `python 13_figures/make_figures.py` | Figures 4–8 and Fig. S1 |
+
+`01_core_hmc_and_residual/run_multichain_gompertz.py` is the original sampler.
+It expects a per-scan cohort table (columns `patient_id`, `scan`,
+`tumor_volume_cm3`) that is not distributed; step 1 reconstructs the same
+samples from the distributed model input, reproducing the archived R̂ values to
+within 9 × 10⁻⁶.
+
+Without the `--membership` option, `06_confirmation_cohort/prepare.py` rebuilds the
+confirmation cohort from the development audit, which scans the authors' earlier
+development outputs; those files are not distributed. The sub-analyses in
+`06_confirmation_cohort/additional_patient_draws/` and
+`alternative_calibration_rules/` also depend on that audit.
+`10_exploratory_not_reported/` is kept as an archived record of the original runs
+and is not set up to run from this repository.
 
 ## Map from manuscript items to folders
 

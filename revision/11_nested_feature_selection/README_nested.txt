@@ -1,18 +1,19 @@
 Retrospective nested feature-set selection sensitivity (Supplementary Table S15)
 
 Source: Lorettakong/ct-nodule-mechanistic-correction, tag v2.0-revision.
-Run from the extracted directory. Python 3 with NumPy, SciPy, pandas.
-Recorded runtime: NumPy 2.3.5, SciPy 1.17.0, pandas 2.2.3.
+Run from the revision/ folder of the repository; the scripts read their inputs
+from the repository and write to revision/outputs/nested/. Python 3 with NumPy,
+SciPy, pandas. Recorded runtime: NumPy 2.3.5, SciPy 1.17.0, pandas 2.2.3.
 
-Input files (obtain from the tagged repository, in this directory):
+Inputs, read from the repository:
 data/nlstt_processed/nlstt_three_scan_volume_model_input.csv
 data/nlstt_processed/nlstt_three_scan_volume_long_with_metadata.csv
 outputs_nlstt_validation/holdout_results_all_patients.csv
 revision/01_core_hmc_and_residual/hmc_multichain_diagnostics.csv
 No per-trajectory data are included in this package.
 
-OPENBLAS_NUM_THREADS=1 python reproduce_hmc.py
-OPENBLAS_NUM_THREADS=1 python run_nested_feature_selection.py --holdout holdout_results_all_patients.csv --metadata nlstt_three_scan_volume_long_with_metadata.csv --revised-hmc revised_gompertz_regenerated.csv --output results_reproduced
+OPENBLAS_NUM_THREADS=1 python 11_nested_feature_selection/reproduce_hmc.py
+OPENBLAS_NUM_THREADS=1 python 11_nested_feature_selection/run_nested_feature_selection.py
 
 The HMC reconstruction extracts the original sampling and quantile functions from
 the archived source files, reproduces float32 log-volume preprocessing, preserves

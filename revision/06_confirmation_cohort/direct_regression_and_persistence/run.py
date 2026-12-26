@@ -6,9 +6,10 @@ import numpy as np
 import pandas as pd
 
 here = Path(__file__).resolve().parent
-work = here.parent
-locked = work / 'nonoverlap' / 'locked'
-sys.path.insert(0, str(work / 'bspc-revision'))
+sys.path.insert(0, str(here.parents[1]))
+import paths  # noqa: E402
+locked = paths.LOCKED
+sys.path.insert(0, str(paths.CORE))
 from compare_direct_and_residual import fit_direct
 from compare_grouped_gp import cluster_comparisons
 from nlstt_population_residual_pipeline import conformal_quantile, interval_score
@@ -66,11 +67,11 @@ pred['score']=[interval_score(a,b,c) for a,b,c in zip(y,pred.interval_low,pred.i
 pred=pred.rename(columns={'patient_id':'subject_id'})
 res=pred.groupby('method')[['sq_log','abs_vol','covered','width','score']].mean().rename(columns={'sq_log':'log_rmse','abs_vol':'mae_cm3'})
 res.log_rmse=np.sqrt(res.log_rmse)
-gold=read('unified_test_metrics.csv').query("interval=='calibrated'").set_index('method')
+gold=pd.read_csv(paths.CONFIRMATION/'unified_test_metrics.csv').query("interval=='calibrated'").set_index('method')
 np.testing.assert_allclose(res.loc[gold.index], gold[res.columns],rtol=1e-10)
 res['covered_n']=pred.groupby('method').covered.sum()
 paired=cluster_comparisons(pred,seed=20261217,draws=5000,baselines=('GP','Gompertz','Direct CT regression','Persistence'))
-old_pairs=read('unified_paired_patient_bootstrap.csv').set_index(['baseline','metric'])
+old_pairs=pd.read_csv(paths.CONFIRMATION/'unified_paired_patient_bootstrap.csv').set_index(['baseline','metric'])
 np.testing.assert_allclose(paired.set_index(['baseline','metric']).loc[old_pairs.index],old_pairs,atol=1e-12)
 res.to_csv(here/'comparison.csv');paired.to_csv(here/'paired.csv',index=False)
 print(res.to_string());print(paired.tail(10).to_string(index=False))

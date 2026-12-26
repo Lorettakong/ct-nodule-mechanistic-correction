@@ -4,15 +4,19 @@ from pathlib import Path
 import csv
 import os
 import re
+import sys
 import pandas as pd
 
-TASK = Path(__file__).resolve().parents[2]
-WORK = TASK/'work'
-SHARED = Path(os.environ.get('BSPC_SHARED', Path(__file__).resolve().parents[3]))
-REPO = SHARED/'bayesian-pinn-lung-tumor-growth'
-POOL = REPO/'data/nlstt_processed/nlstt_three_scan_all_eligible_summary.csv'
-MAIN = REPO/'outputs_nlstt_validation/holdout_results_all_patients.csv'
-MAP = WORK/'bspc-map-revised/nlstt_8603_map_patient_level.csv'
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import paths  # noqa: E402
+
+# The audit scans the authors' earlier development outputs. SHARED is the folder
+# that holds this repository next to those outputs; they are not distributed.
+REPO = paths.REPO
+SHARED = Path(os.environ.get('BSPC_SHARED', REPO.parent))
+POOL = paths.ELIGIBLE_POOL
+MAIN = paths.HOLDOUT
+MAP = paths.MAP_PATIENT_LEVEL
 COLUMNS = {'patient_id','trajectory_id','subject_id','nodule_id','pid','nodid','nlst_id','node_id'}
 pool = pd.read_csv(POOL, usecols=['trajectory_id','patient_id'],dtype=str)
 trajectory_to_patient = pool.set_index('trajectory_id',verify_integrity=True).patient_id.to_dict()

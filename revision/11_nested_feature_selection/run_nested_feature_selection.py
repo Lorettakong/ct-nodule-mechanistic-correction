@@ -62,8 +62,13 @@ def evaluate(df, feature_counts):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    for flag in ('holdout','metadata','revised-hmc','output'):
-        parser.add_argument('--'+flag,type=Path,required=True)
+    import sys
+    sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+    import paths
+    nested=paths.OUTPUTS/'nested'
+    for flag,default in (('holdout',paths.HOLDOUT),('metadata',paths.METADATA),
+                         ('revised-hmc',nested/'revised_gompertz_regenerated.csv'),('output',nested/'results')):
+        parser.add_argument('--'+flag,type=Path,default=default)
     a=parser.parse_args()
     df=load_frame(a.holdout,a.metadata,a.revised_hmc)
     # Match the revised feature ablation (Table S6), NOT the legacy arithmetic latent mean.

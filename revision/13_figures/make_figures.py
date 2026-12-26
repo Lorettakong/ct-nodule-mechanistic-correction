@@ -27,7 +27,10 @@ import matplotlib.ticker
 import matplotlib.pyplot as plt
 
 HERE = Path(__file__).resolve().parent
-REPO = HERE.parents[1]
+import sys  # noqa: E402
+sys.path.insert(0, str(HERE.parent))
+import paths  # noqa: E402
+REPO = paths.REPO
 SEED = 20261215
 COLORS = {"GP": "#6b5294", "Gompertz": "#315b7d", "Gompertz + residual": "#ad582c"}
 
@@ -193,10 +196,10 @@ def random_cases(pred, metadata, out):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--predictions", type=Path, required=True)
-    parser.add_argument("--fold-audit", type=Path, required=True)
-    parser.add_argument("--chains", type=Path, required=True)
-    parser.add_argument("--output", type=Path, default=HERE / "figures")
+    parser.add_argument("--predictions", type=Path, default=paths.MATCHED_PREDICTIONS)
+    parser.add_argument("--fold-audit", type=Path, default=paths.MATCHED_FOLD_AUDIT)
+    parser.add_argument("--chains", type=Path, default=paths.OUTPUTS / "hmc" / "chains.npz")
+    parser.add_argument("--output", type=Path, default=paths.OUTPUTS / "figures")
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     pred, metadata, g, wide = load_inputs(args.predictions)

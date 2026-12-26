@@ -7,13 +7,16 @@ import pandas as pd
 
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE.parent))
+sys.path.insert(0,str(HERE.parents[1]))
+import paths
+sys.path.insert(0,str(paths.CORE))
 from audit_development import POOL, perform_audit
 from predict import (grid_checked, select_gp, gp_fit_predict, tune_candidate_and_lambda,
                      fit_predict_candidate, conformal_quantile)
 from compare_direct_and_residual import fit_direct
 from nlstt_population_residual_pipeline import interval_score
 from compare_grouped_gp import cluster_comparisons
-spec=importlib.util.spec_from_file_location('fair_baselines',HERE.parent.parent/'fair-baselines/run.py')
+spec=importlib.util.spec_from_file_location('fair_baselines',paths.PRIMARY_BENCHMARK_SCRIPT)
 fair=importlib.util.module_from_spec(spec)
 spec.loader.exec_module(fair)
 SEEDS=(20261219,20261220,20261221,20261222,20261223)

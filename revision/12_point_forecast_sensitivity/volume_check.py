@@ -21,6 +21,9 @@ import pandas as pd
 from scipy.stats import norm
 
 HERE = Path(__file__).resolve().parent
+import sys  # noqa: E402
+sys.path.insert(0, str(HERE.parent))
+import paths  # noqa: E402
 SIGMA_D = 0.2
 
 
@@ -51,9 +54,9 @@ def compare(df):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument('--primary', type=Path, required=True)
-    parser.add_argument('--confirmation', type=Path, default=HERE.parent / '06_confirmation_cohort' / 'locked')
-    parser.add_argument('--output', type=Path, default=HERE / 'volume_choice.csv')
+    parser.add_argument('--primary', type=Path, default=paths.MATCHED_PREDICTIONS)
+    parser.add_argument('--confirmation', type=Path, default=paths.LOCKED)
+    parser.add_argument('--output', type=Path, default=paths.OUTPUTS / 'volume_choice.csv')
     args = parser.parse_args()
     rows = [{'cohort': label, 'method': method, 'exp_log_mae': a, 'future_observation_mean_mae': b}
             for label, df in load(args.primary, args.confirmation) for method, a, b in compare(df)]

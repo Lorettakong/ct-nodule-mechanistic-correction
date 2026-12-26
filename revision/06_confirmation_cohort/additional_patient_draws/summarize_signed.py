@@ -23,7 +23,7 @@ for method in ['Gompertz + residual','GP']:
 print('Signed comparison, proposed minus GP')
 print((s.xs('Gompertz + residual',level='method')[cols]-s.xs('GP',level='method')[cols]).to_string())
 subprocess.run([__import__('sys').executable,str(root/'summarize.py')],check=True,stdout=subprocess.DEVNULL)
-out=root.parents[2]/'outputs/BSPC_patient_sampling_sensitivity.zip'
+out=root/'aggregate'/'BSPC_patient_sampling_sensitivity.zip'
 with ZipFile(out,'a') as z:
     z.write(path,path.name)
     for f in ['check_signed_calibration.py','summarize_signed.py']:

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import sys
 import math
 from dataclasses import dataclass
 from pathlib import Path
@@ -12,8 +13,11 @@ from scipy.optimize import minimize
 
 
 ROOT = Path(__file__).resolve().parent
-SRC = ROOT / "data" / "nlstt_processed" / "nlstt_three_scan_all_eligible_summary.csv"
-OUT = ROOT / "outputs_nlstt_8603_map_robustness"
+sys.path.insert(0, str(ROOT.parent))
+import paths  # noqa: E402
+
+SRC = paths.ELIGIBLE_POOL
+OUT = paths.OUTPUTS / "map"
 
 
 @dataclass(frozen=True)

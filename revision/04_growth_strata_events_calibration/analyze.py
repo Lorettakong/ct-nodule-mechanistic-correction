@@ -2,17 +2,20 @@ import os
 from pathlib import Path
 import numpy as np,pandas as pd,sys
 from scipy.stats import spearmanr
-here=Path(__file__).resolve().parent
-w=here.parent
-sys.path.insert(0,str(w/'bspc-revision'))
+src=Path(__file__).resolve().parent
+sys.path.insert(0,str(src.parent))
+import paths
+here=paths.OUTPUTS/'growth_strata_events'
+here.mkdir(parents=True,exist_ok=True)
+sys.path.insert(0,str(paths.CORE))
 from compare_grouped_gp import evaluate
 from nlstt_population_residual_pipeline import BASE_FEATURES,load_frame
-repo=Path(os.environ.get('BSPC_REPO', Path(__file__).resolve().parents[2]))
+repo=paths.REPO
 rng=np.random.default_rng(20261217)
-def read(f):return pd.read_csv(w/f)
-mapdf=read('bspc-map-revised/nlstt_8603_map_patient_level.csv')
+def read(f):return pd.read_csv(paths.require(f))
+mapdf=read(paths.MAP_PATIENT_LEVEL)
 m=mapdf.set_index('trajectory_id')
-x=read('bspc-comparison-direct-matched-eight/out_of_fold_predictions.csv')
+x=read(paths.MATCHED_PREDICTIONS)
 g=x.query("method=='Gompertz' and interval=='calibrated'").set_index('trajectory_id')
 r=x.query("method=='Gompertz + residual' and interval=='calibrated'").set_index('trajectory_id').copy()
 r['ref']=g.pred_log;r['pred']=r.pred_log;r['y']=np.log(r.observed_volume)
@@ -32,9 +35,9 @@ for name,d in [('HMC',r),('MAP',m)]:
   for c,v,(lo,hi) in zip(cols,f[cols].mean(),np.quantile(boot,[.025,.975],axis=0).T):out.append([name,group,len(f),f.subject_id.nunique(),c,v,lo,hi])
 pd.DataFrame(out,columns='analysis group n patients metric estimate lower95 upper95'.split()).to_csv(here/'strata.csv',index=False)
 pd.DataFrame(assoc,columns=['analysis','covariate','spearman']).to_csv(here/'association.csv',index=False)
-fair=read('fair-baselines/results/predictions_local.csv').query("interval=='expansion_only'").copy()
+fair=read(paths.PRIMARY_BENCHMARKS/'predictions_local.csv').query("interval=='expansion_only'").copy()
 fair['v1']=fair.trajectory_id.map(m.V1);fair['v2']=fair.trajectory_id.map(m.V2)
-locked=read('nonoverlap/locked/frozen_predictions_local.csv').query("interval=='calibrated'").merge(read('nonoverlap/locked/sealed_test_outcomes.csv'),on='trajectory_id').merge(read('nonoverlap/locked/features.csv'),on='trajectory_id').rename(columns={'v1_cm3':'v1','v2_cm3':'v2','interval_low':'lower','interval_high':'upper'})
+locked=read(paths.LOCKED/'frozen_predictions_local.csv').query("interval=='calibrated'").merge(read(paths.LOCKED/'sealed_test_outcomes.csv'),on='trajectory_id').merge(read(paths.LOCKED/'features.csv'),on='trajectory_id').rename(columns={'v1_cm3':'v1','v2_cm3':'v2','interval_low':'lower','interval_high':'upper'})
 events=[]
 for cohort,d in [('300',fair),('501',locked)]:
  for method,p in d.groupby('method'):
@@ -43,16 +46,20 @@ for cohort,d in [('300',fair),('501',locked)]:
   se=fc[obs].mean();sp=(~fc[~obs]).mean()
   events.append([cohort,method,int(obs.sum()),len(p)-obs.sum(),se,sp,(se+sp)/2,1-se,((p.lower<=cut)&(p.upper>=cut)).mean()])
 pd.DataFrame(events,columns='cohort method events nonevents sensitivity specificity balanced_accuracy miss interval_crosses'.split()).to_csv(here/'events.csv',index=False)
-audit=read('bspc-comparison-direct-matched-eight/fold_audit.csv').query("method=='Gompertz + residual'").set_index('fold')
+audit=read(paths.MATCHED_FOLD_AUDIT).query("method=='Gompertz + residual'").set_index('fold')
 folds=[]
 for i,p in r.groupby('fold'):
  c=(i+1)%5
  folds.append([i+1,r[~r.fold.isin([i,c])].subject_id.nunique(),r[r.fold==c].subject_id.nunique(),p.subject_id.nunique(),audit.loc[i,'calibration_log_expansion'],p.covered.mean(),p.width.mean(),(p.width/np.exp(p.pred)).mean(),np.log(p.interval_high/p.interval_low).mean()])
 pd.DataFrame(folds,columns='fold fit cal test quantile coverage width relative_width log_width'.split()).to_csv(here/'folds.csv',index=False)
-cand=r[r.subject_id.isin(pd.read_csv(here/'seg-source.csv').PatientID)]
-assert len(cand)==23
-print('candidates',cand.growth_class.value_counts().to_dict())
-frame=load_frame(repo/'outputs_nlstt_validation/holdout_results_all_patients.csv',repo/'data/nlstt_processed/nlstt_three_scan_volume_long_with_metadata.csv',w/'bspc-multichain-main/revised_gompertz.csv')
+seg=Path(os.environ.get('BSPC_NLSTSEG_IDS', src/'seg-source.csv'))
+if seg.exists():  # NLSTSeg participant list (public IDC metadata); optional
+    cand=r[r.subject_id.isin(pd.read_csv(seg).PatientID)]
+    assert len(cand)==23
+    print('candidates',cand.growth_class.value_counts().to_dict())
+else:
+    print('NLSTSeg participant list not found; skipping the linkage count')
+frame=load_frame(paths.HOLDOUT,paths.METADATA,paths.require(paths.HMC_FORECASTS))
 frame['gompertz_pred_V']=np.exp(frame.gompertz_bayes_pred_y)
 frame['gompertz_pred_relative_interval_width']=frame.gompertz_interval_width/frame.gompertz_pred_V
 features=[]

@@ -10,20 +10,21 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-ROOT=Path(__file__).parent
-WORK=ROOT.parent
-STATS=ROOT/'stats'
-OUT=WORK/'overleaf-prediction-unified'
-REPO=Path(os.environ.get('BSPC_REPO', Path(__file__).resolve().parents[2]))
-sys.path.insert(0,str(WORK/'bspc-revision'))
+ROOT=Path(__file__).resolve().parent
+sys.path.insert(0,str(ROOT.parent))
+import paths
+STATS=paths.OUTPUTS/'primary_statistics'
+STATS.mkdir(parents=True,exist_ok=True)
+REPO=paths.REPO
+sys.path.insert(0,str(paths.CORE))
 from compare_grouped_gp import cluster_comparisons, evaluate
 from nlstt_population_residual_pipeline import BASE_FEATURES, load_frame, make_outer_folds_from_groups
 
-meta=REPO/'data/nlstt_processed/nlstt_three_scan_volume_long_with_metadata.csv'
-holdout=REPO/'outputs_nlstt_validation/holdout_results_all_patients.csv'
-hmc=WORK/'bspc-multichain-main/revised_gompertz.csv'
-data=pd.read_csv(WORK/'bspc-comparison-direct-matched-eight/out_of_fold_predictions.csv')
-fair=pd.read_csv(WORK/'fair-baselines/results/predictions_local.csv')
+meta=paths.METADATA
+holdout=paths.HOLDOUT
+hmc=paths.require(paths.HMC_FORECASTS)
+data=pd.read_csv(paths.require(paths.MATCHED_PREDICTIONS))
+fair=pd.read_csv(paths.require(paths.PRIMARY_BENCHMARKS/'predictions_local.csv'))
 cols=['trajectory_id','subject_id','fold']
 assert data.groupby('method').size().ge(300).all()
 oldkeys=set(data[cols].itertuples(index=False,name=None))
@@ -88,7 +89,7 @@ p2=data.query("method == 'Gompertz + residual' & interval == 'calibrated'").set_
 audit['illustrative_signed_log_residuals']=[
  [float(np.log(p1.loc[k,'observed_volume'])-p1.loc[k,'pred_log']),
   float(np.log(p2.loc[k,'observed_volume'])-p2.loc[k,'pred_log'])] for k in known.patient_id]
-maps=pd.read_csv(WORK/'bspc-map-revised/nlstt_8603_map_patient_level.csv')
+maps=pd.read_csv(paths.require(paths.MAP_PATIENT_LEVEL))
 assert np.allclose(np.exp(maps.gompertz_map_pred_y),maps.gompertz_map_pred_V)
 assert np.allclose(np.exp(maps.map_correction_pred_y),maps.map_correction_pred_V)
 legacy=pd.read_csv(REPO/'outputs_nlstt_validation/nlstt_population_residual_patient_level.csv').set_index('patient_id')
@@ -132,20 +133,4 @@ for n in (10,12):
     ablations.append(summary(forecasts).loc['Gompertz + residual'].rename(n))
 pd.DataFrame(ablations).to_csv(STATS/'ablation.csv')
 
-fig,axs=plt.subplots(1,3,figsize=(9,2.7),layout='constrained')
-for ax,x,title in zip(axs,[g.pred_log,growth,relative_width],
-                      ['(a) Gompertz log point forecast','(b) Two-scan log growth','(c) Relative interval width']):
-    ax.scatter(x,residual,s=11,alpha=.48,color='#315b7d',linewidth=0)
-    ax.axhline(0,color='#555',lw=.8,ls='--')
-    ax.set_xlabel(title,fontsize=9)
-    ax.tick_params(labelsize=8)
-    ax.spines[['right','top']].set_visible(False)
-axs[0].set_ylabel('Observed minus predicted log-volume',fontsize=8)
-fig.savefig(OUT/'bspc_revision_residual_diagnostics.png',dpi=300,bbox_inches='tight')
-plt.close(fig)
-
-sys.path.insert(0,str(WORK))
-import build_bspc_figures as figure_helpers
-figure_helpers.OUT=OUT
-figure_helpers.PRED=data
-figure_helpers.cases()
+# Figures 6 and S1 are drawn by 13_figures/make_figures.py.

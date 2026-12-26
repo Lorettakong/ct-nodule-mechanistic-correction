@@ -11,8 +11,10 @@ from scipy.optimize import brentq
 from scipy.special import logsumexp, ndtr, ndtri, roots_hermitenorm
 
 ROOT=Path(__file__).parent
-RUN=ROOT/'locked'
-sys.path.insert(0,str(ROOT.parent/'bspc-revision'))
+sys.path.insert(0,str(ROOT.parent))
+import paths
+RUN=paths.LOCKED
+sys.path.insert(0,str(paths.CORE))
 from compare_grouped_gp import select_gp, gp_fit_predict
 from nlstt_population_residual_pipeline import tune_candidate_and_lambda, fit_predict_candidate, conformal_quantile, BASE_FEATURES
 from run_multichain_gompertz import sample, split_rhat

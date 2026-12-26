@@ -6,10 +6,13 @@ import pandas as pd
 
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE.parent))
+sys.path.insert(0,str(HERE.parents[1]))
+import paths
+sys.path.insert(0,str(paths.CORE))
 from audit_development import POOL, perform_audit
 from predict import grid_checked, tune_candidate_and_lambda, fit_predict_candidate, conformal_quantile, select_gp, gp_fit_predict
 from nlstt_population_residual_pipeline import make_outer_folds_from_groups, interval_score
-run_source=(HERE.parent/'seed_sensitivity/run.py').read_text()
+run_source=(HERE.parent/'additional_patient_draws/run.py').read_text()
 a=run_source.index('def allocate(')
 b=run_source.index('\ndef fit_predict(',a)
 exec(compile(run_source[a:b],str(HERE/'run.py'),'exec'))

@@ -8,8 +8,10 @@ import numpy as np
 import pandas as pd
 
 ROOT=Path(__file__).parent
-RUN=ROOT/'locked'
-sys.path.insert(0,str(ROOT.parent/'bspc-revision'))
+sys.path.insert(0,str(ROOT.parent))
+import paths
+RUN=paths.LOCKED
+sys.path.insert(0,str(paths.CORE))
 from compare_grouped_gp import cluster_comparisons
 from nlstt_population_residual_pipeline import interval_score
 

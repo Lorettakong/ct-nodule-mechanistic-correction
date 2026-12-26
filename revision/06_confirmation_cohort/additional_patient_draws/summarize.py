@@ -28,7 +28,7 @@ print('GP comparison'); print(vs.to_string(float_format=lambda v:f'{v:+.5f}'))
 print('Winning model in each draw');print(pd.read_csv(agg/'metric_winners.csv').to_string(index=False))
 print('Exploratory differences'); print(trial_delta.to_string(float_format=lambda v:f'{v:+.5f}'))
 print('Mean exploratory difference',trial_delta.mean().to_dict())
-with ZipFile(root.parents[2]/'outputs/BSPC_patient_sampling_sensitivity.zip','w',ZIP_DEFLATED) as z:
+with ZipFile(root/'aggregate'/'BSPC_patient_sampling_sensitivity.zip','w',ZIP_DEFLATED) as z:
  for name in ('protocol.txt','run.py','explore_loss.py','summarize.py','exploratory_joint_loss.csv'):
   z.write(root/name,name)
  for path in sorted(agg.glob('*.csv')):

@@ -9,13 +9,14 @@ from scipy.optimize import brentq, minimize
 from scipy.special import logsumexp, ndtr, ndtri, roots_hermitenorm
 
 HERE=Path(__file__).resolve().parent
-WORK=HERE.parent
-sys.path.insert(0,str(WORK/'bspc-revision'))
+sys.path.insert(0,str(HERE.parent))
+import paths
+sys.path.insert(0,str(paths.CORE))
 from nlstt_population_residual_pipeline import (BASE_FEATURES, load_frame, make_outer_folds_from_groups,
     tune_candidate_and_lambda, fit_predict_candidate, conformal_quantile, interval_score)
 from compare_grouped_gp import select_gp, gp_fit_predict, cluster_comparisons
 from compare_direct_and_residual import fit_direct
-REPO=Path(os.environ.get('BSPC_REPO', Path(__file__).resolve().parents[2]))
+REPO=paths.REPO
 SIGMA=.2
 INITIAL=np.log([.2,.05])
 PRIOR_SD=.5
@@ -106,11 +107,9 @@ def calibrate(lo,hi, y_cal, cal, scheme):
     return lo[~cal]-applied,hi[~cal]+applied,q,int(np.sum(q < -halfwidth))
 
 def main():
-    out=HERE/'results'
-    out.mkdir(exist_ok=False)
-    frame=load_frame(REPO/'outputs_nlstt_validation/holdout_results_all_patients.csv',
-                     REPO/'data/nlstt_processed/nlstt_three_scan_volume_long_with_metadata.csv',
-                     WORK/'bspc-multichain-main/revised_gompertz.csv')
+    out=paths.PRIMARY_BENCHMARKS
+    out.mkdir(parents=True,exist_ok=False)
+    frame=load_frame(paths.HOLDOUT,paths.METADATA,paths.require(paths.HMC_FORECASTS))
     x=frame[BASE_FEATURES[:8]].to_numpy()
     obs=frame[['logV0','logV1']].to_numpy()
     y=frame.holdout_y_obs.to_numpy()
@@ -173,7 +172,7 @@ def main():
                     'score':[interval_score(o,a,b) for o,a,b in zip(v[test],l,h)],'lower':l,'upper':h}))
         print('Fold',fold,'damping',damping,'population prior medians',np.exp(prior),flush=True)
     pred=pd.concat(records,ignore_index=True)
-    old=pd.read_csv(WORK/'bspc-comparison-direct-matched-eight/out_of_fold_predictions.csv').query('interval=="calibrated"')
+    old=pd.read_csv(paths.require(paths.MATCHED_PREDICTIONS)).query('interval=="calibrated"')
     chk=old.merge(pred.query('interval=="expansion_only"'),on=['trajectory_id','method','fold'],validate='one_to_one')
     assert len(chk)==1200
     for a,b in [('pred_log_x','pred_log_y'),('interval_low','lower'),('interval_high','upper')]:

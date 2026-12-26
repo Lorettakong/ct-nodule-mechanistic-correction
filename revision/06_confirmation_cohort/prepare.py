@@ -10,14 +10,18 @@ import pandas as pd
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 import paths
+ROOT=Path(__file__).resolve().parent
 parser=argparse.ArgumentParser(description=__doc__)
-parser.add_argument('--membership',type=Path,help='frozen membership_local.csv; skips the development audit')
+parser.add_argument('--membership',type=Path,default=ROOT/'membership.csv',
+                    help='frozen partition (trajectory_id, patient_id, role); pass --audit to rebuild it instead')
+parser.add_argument('--audit',action='store_true',help='rebuild the partition from the development audit')
 args=parser.parse_args()
 from audit_development import POOL, MAP, pool, pool_patients
 
-ROOT=Path(__file__).resolve().parent
 RUN=paths.LOCKED
 RUN.mkdir(exist_ok=False)
+if args.audit:
+    args.membership=None
 if args.membership:
     manifest=pd.read_csv(args.membership,dtype=str)
     excluded,logs,groups=set(),[],{}

@@ -9,13 +9,14 @@ correspond to the original submission and are kept unchanged.
 ## Data policy
 
 Only analysis code and aggregate results are distributed here. Per-patient and
-per-trajectory prediction files, locked partition memberships, sealed outcomes,
+per-trajectory prediction files, sealed outcomes,
 and files linking NLST participants to tumor annotations are **not** included.
 They can be regenerated from the public sources listed in the manuscript
 (NLSTt via STMixer, NLSTx, NLSTSeg, and NLST CT on TCIA) using the scripts
 below, subject to the corresponding data-use terms. Exceptions are the HMC
 convergence diagnostics in `01_core_hmc_and_residual/`, which are keyed by public
-NLSTt trajectory identifiers and are referenced in the manuscript.
+NLSTt trajectory identifiers and are referenced in the manuscript, and the frozen confirmation partition
+`06_confirmation_cohort/membership.csv` (see below).
 
 ## Reproducing the main results
 
@@ -39,7 +40,7 @@ table matched the archived values to within 4 × 10⁻⁷.
 | 3 | `python 02_primary_cohort_benchmarks/run.py` | Table 2 (Gompertz + residual: log RMSE 0.522, MAE 0.797 cm³, coverage 95.7%) |
 | 4 | `python 07_map_8603_robustness/run_nlstt_8603_map_robustness.py --output outputs/map` | 8,603-trajectory MAP analysis (Table S9) |
 | 5 | `python 03_primary_cohort_statistics/recompute.py` | Paired differences, Table 3 ablation, Table 5 |
-| 6 | `cd 06_confirmation_cohort`, then `python prepare.py --membership MEMBERSHIP_CSV`, `python predict.py` and `python score.py` | Table 6 |
+| 6 | `cd 06_confirmation_cohort`, then `python prepare.py`, `python predict.py` and `python score.py` | Table 6 |
 | 7 | `python 04_growth_strata_events_calibration/analyze.py` | Table 4, Tables S4, S7, S8 and S10, patient-level calibration |
 | 8 | `python 11_nested_feature_selection/run_nested_feature_selection.py` | Table S15 (log RMSE 0.531, MAE 0.807 cm³, coverage 95.7%; 8, 10 and 12 predictors selected in 2, 2 and 1 folds) |
 | 9 | `python 12_point_forecast_sensitivity/volume_check.py` | Supplementary Section S5 |
@@ -51,11 +52,15 @@ It expects a per-scan cohort table (columns `patient_id`, `scan`,
 samples from the distributed model input, reproducing the archived R̂ values to
 within 9 × 10⁻⁶.
 
-Without the `--membership` option, `06_confirmation_cohort/prepare.py` rebuilds the
-confirmation cohort from the development audit, which scans the authors' earlier
+`06_confirmation_cohort/membership.csv` is the frozen confirmation partition
+(trajectory ID, patient ID and fit/cal/test role for 981 trajectories; SHA-256
+prefix d705a0011dc53c79, as recorded in `freeze_hashes.json`). It contains no
+outcomes; all of these trajectories are in the distributed eligible pool.
+`prepare.py` uses it by default. `prepare.py --audit` instead rebuilds the
+partition from the development audit, which scans the authors' earlier
 development outputs; those files are not distributed. The sub-analyses in
 `06_confirmation_cohort/additional_patient_draws/` and
-`alternative_calibration_rules/` also depend on that audit.
+`alternative_calibration_rules/` draw new partitions and also depend on that audit.
 `10_exploratory_not_reported/` is kept as an archived record of the original runs
 and is not set up to run from this repository.
 

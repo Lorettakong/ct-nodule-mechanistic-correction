@@ -75,7 +75,7 @@ Stored forecasts were evaluated on common logarithmic and volume scales. For lin
 \section{Persistence reference with residual correction}
 \label{sec:s-persistence}
 
-To assess the contribution of the Gompertz reference, we additionally evaluated persistence-based residual correction. The persistence reference was $\hat{y}_{P,i}=y_{i2}^{\mathrm{obs}}$, with residual target $r_i^P=y_{i3}^{\mathrm{obs}}-y_{i2}^{\mathrm{obs}}$ and corrected forecast $\hat{y}_{PR,i}=y_{i2}^{\mathrm{obs}}+\lambda_P f_P(x_i)$.
+To test sensitivity to the choice of reference forecast, we additionally evaluated persistence-based residual correction. The persistence reference was $\hat{y}_{P,i}=y_{i2}^{\mathrm{obs}}$, with residual target $r_i^P=y_{i3}^{\mathrm{obs}}-y_{i2}^{\mathrm{obs}}$ and corrected forecast $\hat{y}_{PR,i}=y_{i2}^{\mathrm{obs}}+\lambda_P f_P(x_i)$.
 
 Both residual models used identical eight CT predictors, candidate regressors, hyperparameter and shrinkage grids, patient partitions, four-fold grouped inner validation, and expansion-only calibration. Model families, hyperparameters, and shrinkage coefficients were selected independently for each reference. For persistence-based correction, both raw interval endpoints were initialized at the point forecast. Linear ridge was selected in three outer folds, kernel ridge in one, and nearest neighbors ($k=40$) in one, with $\lambda_P$ ranging from 0.45 to 0.90. This retrospectively added ablation is exploratory.
 
@@ -402,7 +402,7 @@ Minimum tail ESS & 1710.0 & 2606.3 & 2756.1 & 2960.8 & 3631.6 \\
 
 \smallskip
 \parbox{0.92\linewidth}{\footnotesize
-Q1 and Q3 denote the first and third quartiles, respectively. The summaries were calculated from the archived per-trajectory diagnostic results; no additional HMC sampling was performed.}
+Q1 and Q3 denote the first and third quartiles, respectively. The summaries were calculated from the archived per-trajectory diagnostic results; no additional HMC sampling was performed. Per-trajectory values are in \texttt{revision/01\_core\_hmc\_and\_residual/}: \texttt{supplement\_hmc\_per\_trajectory\_ess.csv} (ESS, by \texttt{trajectory\_index}) and \texttt{hmc\_multichain\_diagnostics.csv} (split $\hat R$, by \texttt{patient\_id}).}
 \end{table}
 
 %=====================================================================
